@@ -263,16 +263,7 @@ class _StaticDim(Dim):
     """
 
     def __init__(self, value: int):
-        self.__name__ = str(value)
-        self.value = value
-
-    @property
-    def min(self):  # type: ignore[override]
-        return self.value  # type: ignore[attr-defined]
-
-    @property
-    def max(self):  # type: ignore[override]
-        return self.value  # type: ignore[attr-defined]
+        super().__init__(name=str(value), min=value, max=value)
 
 
 class _DerivedDim(Dim):
